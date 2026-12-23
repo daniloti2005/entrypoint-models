@@ -6,13 +6,13 @@ repository to storage a entrypoint-models
 No campo **On Startup Script**, use a URL raw abaixo se o campo aceitar uma URL de script:
 
 ```text
-https://raw.githubusercontent.com/daniloti2005/entrypoint-models/feat/muse-entrypoint/muse-entrypoint.sh
+https://raw.githubusercontent.com/daniloti2005/entrypoint-models/13b4af068d92ee3fff47f46d5bae1f629765640f/muse-entrypoint.sh
 ```
 
 Se o campo aceitar comandos shell em vez de uma URL, use:
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/daniloti2005/entrypoint-models/feat/muse-entrypoint/muse-entrypoint.sh" -o /tmp/muse-entrypoint.sh &&
+curl -fsSL "https://raw.githubusercontent.com/daniloti2005/entrypoint-models/13b4af068d92ee3fff47f46d5bae1f629765640f/muse-entrypoint.sh" -o /tmp/muse-entrypoint.sh &&
 bash /tmp/muse-entrypoint.sh
 ```
 
