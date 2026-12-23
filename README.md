@@ -26,3 +26,35 @@ O token `OPEN_BUTTON_TOKEN` e gerado pela imagem; nao precisa ser passado no com
 ```bash
 supervisorctl status muse-glimmer
 ```
+
+### Acessar a API pelo Windows
+
+O script [connect-muse.ps1](./connect-muse.ps1) cria o tunel SSH com o modelo para acessar a API OpenAI-compatible da instancia localmente. Ele usa a chave privada em `$env:USERPROFILE\.ssh\vastai`, conecta ao host `99.100.45.28` pela porta SSH `40002` e encaminha a porta local `8080` para a porta `18080` da API na instancia.
+
+Execute no PowerShell e mantenha a janela aberta enquanto usar o modelo:
+
+```powershell
+.\connect-muse.ps1
+```
+
+Configure seu cliente OpenAI-compatible com a URL base `http://localhost:8080/v1`. Para testar a conexao:
+
+```powershell
+curl.exe http://localhost:8080/v1/models
+```
+
+Para iniciar o GitHub Copilot CLI usando o modelo pelo tunel, abra outra janela do PowerShell e execute:
+
+```powershell
+.\setenv.ps1
+```
+
+O script define as variaveis de ambiente do provedor OpenAI-compatible e inicia `copilot`. Elas valem somente para esse processo e seus filhos.
+
+Se `~/.copilot/providers.json` ja tiver provedores ou modelos configurados, esse arquivo tem precedencia sobre as variaveis de ambiente.
+
+Para abrir tambem um terminal SSH interativo no servidor, use [connect-server.ps1](./connect-server.ps1). Ele cria o mesmo tunel da API e mantem a sessao SSH aberta; o tunel termina quando a sessao for encerrada:
+
+```powershell
+.\connect-server.ps1
+```
