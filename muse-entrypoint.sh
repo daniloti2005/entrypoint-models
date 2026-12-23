@@ -63,13 +63,29 @@ mkdir -p "$WORKSPACE/cache/huggingface"
 export HF_HOME="$WORKSPACE/cache/huggingface"
 export XDG_CACHE_HOME="$WORKSPACE/cache"
 
-exec "$MUSE_SERVER" \
-  -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M \
-  --host 127.0.0.1 \
-  --port 18080 \
-  --ctx-size 65536 \
-  --n-gpu-layers 99 \
-  --parallel 1
+retry_delay=5
+while true; do
+  if "$MUSE_SERVER" \
+    -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M \
+    --host 127.0.0.1 \
+    --port 18080 \
+    --ctx-size 65536 \
+    --n-gpu-layers 99 \
+    --parallel 1; then
+    exit_code=0
+  else
+    exit_code=$?
+  fi
+
+  echo "llama-server exited with status ${exit_code}; retrying in ${retry_delay}s" >&2
+  sleep "$retry_delay"
+  if [ "$retry_delay" -lt 60 ]; then
+    retry_delay=$((retry_delay * 2))
+    if [ "$retry_delay" -gt 60 ]; then
+      retry_delay=60
+    fi
+  fi
+done
 EOF
 chmod 755 /opt/supervisor-scripts/muse-glimmer.sh
 
