@@ -31,7 +31,7 @@ The model server binds to `127.0.0.1:18080`. Keep the instance private and use S
      --image 'vastai/base-image:@vastai-automatic-tag' \
      --disk 32 \
      --ssh --direct \
-     --onstart-cmd 'curl -fsSL "https://raw.githubusercontent.com/daniloti2005/entrypoint-models/13b4af068d92ee3fff47f46d5bae1f629765640f/muse-entrypoint.sh" -o /tmp/muse-entrypoint.sh && bash /tmp/muse-entrypoint.sh' \
+     --onstart-cmd 'curl -fsSL "https://raw.githubusercontent.com/daniloti2005/entrypoint-models/13470c78f902e4917c85953c0ea261155faf7252/muse-entrypoint.sh" -o /tmp/muse-entrypoint.sh && bash /tmp/muse-entrypoint.sh' \
      --cancel-unavail
    ```
 
