@@ -92,7 +92,18 @@ stdout_logfile_maxbytes=0
 stdout_logfile_backups=0
 EOF
 
-supervisorctl reread
-supervisorctl update
+if supervisorctl status >/dev/null 2>&1; then
+  supervisorctl reread
+  supervisorctl update
+  echo "Muse Glimmer configurado no Supervisor com $SERVER"
+  exit 0
+fi
 
-echo "Muse Glimmer configurado no Supervisor com $SERVER"
+BOOT_DEFAULT=/opt/instance-tools/bin/boot_default.sh
+if [ ! -x "$BOOT_DEFAULT" ]; then
+  echo "ERRO: boot padrao da imagem Vast nao encontrado: $BOOT_DEFAULT" >&2
+  exit 1
+fi
+
+echo "Muse Glimmer configurado; iniciando o boot padrao da imagem Vast"
+exec "$BOOT_DEFAULT" "$@"

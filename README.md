@@ -3,18 +3,25 @@ repository to storage a entrypoint-models
 
 ## Muse Glimmer na Vast.ai
 
-No template NVIDIA CUDA, mantenha **On Startup Script** como `entrypoint.sh`. Configure esta variavel de ambiente para o provisioning instalar o llama.cpp CUDA e registrar o modelo no Supervisor:
+No campo **On Startup Script**, use a URL raw abaixo se o campo aceitar uma URL de script:
 
 ```text
-PROVISIONING_SCRIPT=https://raw.githubusercontent.com/daniloti2005/entrypoint-models/feat/muse-entrypoint/muse-entrypoint.sh
+https://raw.githubusercontent.com/daniloti2005/entrypoint-models/feat/muse-entrypoint/muse-entrypoint.sh
 ```
 
-O provisioning roda uma vez no primeiro boot. Ele baixa o binario CUDA 12.8 oficial do llama.cpp, instala `libcublas` se necessario e cria o servico `muse-glimmer` no Supervisor. O Supervisor inicia o modelo; na primeira inicializacao, os pesos sao baixados do Hugging Face para o cache em `/workspace/cache/huggingface`.
+Se o campo aceitar comandos shell em vez de uma URL, use:
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/daniloti2005/entrypoint-models/feat/muse-entrypoint/muse-entrypoint.sh" -o /tmp/muse-entrypoint.sh &&
+bash /tmp/muse-entrypoint.sh
+```
+
+O script baixa o binario CUDA 12.8 oficial do llama.cpp, instala `libcublas` se necessario e registra o servico `muse-glimmer` no Supervisor. Se o Supervisor ainda nao estiver iniciado, o script continua com o boot padrao da imagem Vast, preservando a inicializacao dos outros servicos. O modelo baixa os pesos do Hugging Face na primeira execucao; o cache fica em `/workspace/cache/huggingface`.
+
+Nao use `entrypoint.sh && ...`: o boot padrao inicia o Supervisor e espera por ele, portanto nao retorna para executar comandos seguintes. O script remoto prepara o servico e depois delega a inicializacao para o boot padrao.
 
 Verifique o servico pelo terminal da instancia:
 
 ```bash
 supervisorctl status muse-glimmer
 ```
-
-Configure `PROVISIONING_SCRIPT` antes do primeiro boot da instancia. O template marca o provisioning como concluido depois da execucao bem-sucedida.
